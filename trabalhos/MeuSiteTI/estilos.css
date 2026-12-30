@@ -1,0 +1,448 @@
+/* ======================================
+   TECHSTORE - TRABALHOS ANTERIORES
+====================================== */
+
+/* Paleta de cores do projeto */
+:root {
+    --fundo: #101114;
+    --superficie: #1d1e23;
+    --texto: #f5f5f5;
+    --secundario: #a1a1aa;
+    --verde: #6ee7b7;
+    --violeta: #c4b5fd;
+    --ambar: #fcd34d;
+    --borda: #35363c;
+}
+
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(110, 231, 183, 0.09),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at bottom left,
+            rgba(196, 181, 253, 0.07),
+            transparent 40%
+        ),
+        var(--fundo);
+}
+
+/* Contentor principal */
+#container {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: clamp(20px, 4vw, 40px);
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    animation: aparecer 0.6s ease;
+}
+
+/* Animação de entrada */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Título principal */
+h1 {
+    color: var(--verde);
+    text-align: center;
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 30px;
+}
+
+/* Títulos secundários */
+h2 {
+    color: var(--texto);
+    font-size: 25px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+/* Menu de navegação */
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+/* Ligações do menu */
+nav a {
+    display: inline-block;
+    color: var(--secundario);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 14px;
+    border-radius: 8px;
+    transition: 0.25s ease;
+}
+
+/* Efeito ao passar o rato */
+nav a:hover {
+    color: var(--verde);
+    background: rgba(110, 231, 183, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+nav a:active {
+    transform: scale(0.96);
+}
+
+/* Página selecionada */
+nav a.ativo,
+nav a[aria-current="page"] {
+    background: var(--verde);
+    color: #10251c;
+}
+
+/* Parágrafos */
+p,
+.texto {
+    font-size: 17px;
+    line-height: 1.8;
+    color: var(--secundario);
+}
+
+/* Listas */
+ul {
+    font-size: 17px;
+    line-height: 2;
+}
+
+li::marker {
+    color: var(--verde);
+}
+
+/* Imagem da página inicial */
+.imagem-site {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    margin: 25px auto;
+    border-radius: 16px;
+    border: 1px solid var(--borda);
+    transition: transform 0.3s ease;
+}
+
+/* Animação da imagem */
+.imagem-site:hover {
+    transform: scale(1.02);
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+/* Cabeçalhos */
+th {
+    background: #28292e;
+    color: var(--verde);
+    text-align: left;
+    padding: 16px;
+}
+
+/* Células */
+td {
+    color: var(--texto);
+    padding: 16px;
+    border-bottom: 1px solid var(--borda);
+}
+
+/* Efeito nas linhas */
+tbody tr:hover {
+    background: rgba(110, 231, 183, 0.05);
+}
+
+/* Vídeo e multimédia */
+video,
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto;
+    border-radius: 14px;
+    border: 1px solid var(--borda);
+}
+
+audio {
+    width: 100%;
+    margin: 20px 0;
+}
+
+/* Formulários */
+form {
+    color: var(--texto);
+}
+
+/* Agrupamento dos exercícios */
+fieldset {
+    min-width: 0;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: var(--fundo);
+}
+
+/* Títulos dos exercícios */
+legend {
+    color: var(--verde);
+    font-size: 21px;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+/* Etiquetas dos campos */
+label {
+    color: var(--texto);
+}
+
+/* Campos de introdução de dados */
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+    max-width: 100%;
+    background: #25262b;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    transition: 0.25s ease;
+}
+
+/* Campo selecionado */
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
+}
+
+/* Cor das caixas de seleção */
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+    accent-color: var(--verde);
+}
+
+/* Organização dos botões */
+.botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Estilo geral dos botões */
+button,
+.botoes button {
+    background: #30283e;
+    color: var(--violeta);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    padding: 12px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* Efeito ao passar o rato */
+button:hover,
+.botoes button:hover {
+    background: var(--violeta);
+    color: #20192d;
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+button:active {
+    transform: scale(0.96);
+}
+
+/* Botão desativado */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Apresentação dos resultados */
+#tv {
+    margin-top: 20px;
+    padding: 15px;
+    color: var(--verde);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* ======================================
+   PÁGINA DE ARRAYS JAVASCRIPT
+====================================== */
+
+.arrays-painel {
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 25px;
+    margin-top: 25px;
+    min-width: 0;
+}
+
+.arrays-painel legend {
+    color: var(--verde);
+}
+
+.arrays-campo {
+    margin-bottom: 20px;
+}
+
+.arrays-campo label {
+    display: block;
+    color: var(--secundario);
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.arrays-campo input {
+    width: 100%;
+}
+
+/* Grelha dos botões de Arrays */
+.arrays-botoes {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.arrays-botoes button {
+    background: #30283e;
+    color: var(--violeta);
+}
+
+.arrays-botoes button:hover {
+    background: var(--violeta);
+    color: #20192d;
+}
+
+.arrays-tabela th {
+    color: var(--verde);
+}
+
+.arrays-tabela td {
+    text-align: center;
+}
+
+.arrays-painel #tv {
+    color: var(--verde);
+}
+
+/* ======================================
+   EXERCÍCIOS PHP
+====================================== */
+
+#container form input#numero {
+    width: 180px;
+}
+
+#container form[action="exercicios.php"] button {
+    background: var(--verde);
+    color: #10251c;
+}
+
+#container form[action="exercicios.php"] button:hover {
+    background: #a7f3d0;
+}
+
+#container form[action="exercicios.php"] button:disabled {
+    background: #45464c;
+    color: var(--secundario);
+    cursor: not-allowed;
+}
+
+/* Linha de separação */
+hr {
+    border: none;
+    border-top: 1px solid var(--borda);
+    margin: 25px 0;
+}
+
+/* ======================================
+   ADAPTAÇÃO A ECRÃS PEQUENOS
+====================================== */
+
+@media (max-width: 600px) {
+    #container {
+        width: 95%;
+        padding: 18px;
+        margin: 15px auto;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    fieldset,
+    .arrays-painel {
+        padding: 15px;
+    }
+
+    .arrays-botoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .botoes button {
+        flex-grow: 1;
+    }
+}
+
+/* Acessibilidade das animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore - Registo de Estudantes</title>
+
+    <!-- Estilos gerais do projeto -->
+    <link rel="stylesheet" href="estilos.css?v=2">
+
+    <!-- Estilos específicos do formulário -->
+    <style>
+
+        /* Contentor do formulário */
+        #studentForm {
+            background: var(--fundo);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 700px;
+            width: 100%;
+            margin: 30px auto;
+            color-scheme: dark;
+        }
+
+        /* Organização dos campos */
+        .field {
+            margin-bottom: 22px;
+        }
+
+        /* Etiquetas */
+        .field label {
+            display: inline-block;
+            margin-bottom: 8px;
+            color: var(--texto);
+            font-weight: 500;
+        }
+
+        /* Campos de texto */
+        #studentForm input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+        #studentForm select,
+        #studentForm textarea {
+            display: block;
+            width: 100%;
+            padding: 13px;
+        }
+
+        /* Opções de seleção */
+        .opcoes {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Nível de programação */
+        #level {
+            width: 100%;
+            accent-color: var(--verde);
+        }
+
+        #levelValue {
+            color: var(--verde);
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /* Organização dos botões */
+        .form-botoes {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-botoes button {
+            flex: 1;
+        }
+
+        /* Botão de registo */
+        button[type="submit"] {
+            background: var(--verde);
+            color: #10251c;
+        }
+
+        button[type="submit"]:hover {
+            background: #a7f3d0;
+        }
+
+        /* Painel de resultados */
+        #result {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 25px;
+            background: var(--fundo);
+            border: 1px solid var(--verde);
+            border-radius: 12px;
+            color: var(--verde);
+            line-height: 1.8;
+            white-space: pre-line;
+            overflow-wrap: anywhere;
+        }
+
+        /* Ocultar enquanto estiver vazio */
+        #result:empty {
+            display: none;
+        }
+
+        /* Tabela de resultados */
+        #studentForm table {
+            margin-top: 25px;
+            table-layout: fixed;
+            overflow-wrap: anywhere;
+        }
+
+        /* Adaptação a ecrãs pequenos */
+        @media (max-width: 600px) {
+            #studentForm {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="container">
+
+        <h1>Registo de Estudantes</h1>
+
+        <!-- Menu de navegação -->
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="tecnologias.html">Tecnologias</a>
+            <a href="multimedia.html">Multimédia</a>
+            <a href="Nov14.html">Exercícios JavaScript</a>
+            <a href="Form.html" aria-current="page">Formulário</a>
+            <a href="Arrays.html">Arrays JavaScript</a>
+            <a href="nov21.html">Jogo dos Dados</a>
+            <a href="exercicios.php">Exercícios PHP</a>
+        </nav>
+
+        <!-- Formulário de registo -->
+        <form action="#" method="post" id="studentForm">
+
+            <h2>Dados do estudante</h2>
+
+            <!-- Nome -->
+            <div class="field">
+                <label for="name">Nome completo</label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       placeholder="Introduz o teu nome"
+                       required>
+            </div>
+
+            <!-- Idade -->
+            <div class="field">
+                <label for="age">Idade</label>
+
+                <input type="number"
+                       id="age"
+                       name="age"
+                       min="15"
+                       max="99"
+                       placeholder="Introduz a idade">
+            </div>
+
+            <!-- Email -->
+            <div class="field">
+                <label for="email">Email</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="estudante@example.com"
+                       required>
+            </div>
+
+            <!-- Palavra-passe de demonstração -->
+            <div class="field">
+                <label for="password">Palavra-passe de teste</label>
+
+                <input type="password"
+                       id="password"
+                       name="password"
+                       placeholder="Introduz uma palavra-passe fictícia"
+                       autocomplete="new-password">
+            </div>
+
+            <!-- Género -->
+            <div class="field">
+
+                <label>Género</label>
+
+                <div class="opcoes">
+
+                    <input type="radio" id="male"
+                           name="gender" value="Masculino">
+
+                    <label for="male">Masculino</label>
+
+                    <input type="radio" id="female"
+                           name="gender" value="Feminino">
+
+                    <label for="female">Feminino</label>
+
+                    <input type="radio" id="other"
+                           name="gender" value="Outro">
+
+                    <label for="other">Outro</label>
+
+                </div>
+            </div>
+
+            <!-- Tecnologias de desenvolvimento -->
+            <div class="field">
+
+                <label>Tecnologias de desenvolvimento</label>
+
+                <div class="opcoes">
+
+                    <input type="checkbox" id="html"
+                           name="languages" value="HTML">
+                    <label for="html">HTML</label>
+
+                    <input type="checkbox" id="css"
+                           name="languages" value="CSS">
+                    <label for="css">CSS</label>
+
+                    <input type="checkbox" id="js"
+                           name="languages" value="JavaScript">
+                    <label for="js">JavaScript</label>
+
+                    <input type="checkbox" id="java"
+                           name="languages" value="Java">
+                    <label for="java">Java</label>
+
+                </div>
+            </div>
+
+            <!-- Seleção do curso -->
+            <div class="field">
+
+                <label for="course">Curso</label>
+
+                <select id="course" name="course">
+
+                    <option value="">Seleciona um curso</option>
+                    <option value="TSI">Sistemas Informáticos</option>
+                    <option value="TGPSI">Programação</option>
+                    <option value="TGEI">Eletrónica</option>
+
+                </select>
+            </div>
+
+            <!-- Data de nascimento -->
+            <div class="field">
+
+                <label for="birthdate">Data de nascimento</label>
+
+                <input type="date"
+                       id="birthdate"
+                       name="birthdate">
+
+            </div>
+
+            <!-- Nível de programação -->
+            <div class="field">
+
+                <label for="level">Nível de programação</label>
+
+                <input type="range"
+                       id="level"
+                       name="level"
+                       min="0"
+                       max="10"
+                       value="5">
+
+                <span id="levelValue">5</span> / 10
+
+            </div>
+
+            <!-- Comentários -->
+            <div class="field">
+
+                <label for="comments">Comentários</label>
+
+                <textarea id="comments"
+                          name="comments"
+                          rows="4"
+                          placeholder="Escreve aqui os teus comentários"></textarea>
+
+            </div>
+
+            <!-- Termos e condições -->
+            <div class="field">
+
+                <input type="checkbox"
+                       id="terms"
+                       name="terms">
+
+                <label for="terms">
+                    Aceito os termos e condições
+                </label>
+
+            </div>
+
+            <!-- Botões do formulário -->
+            <div class="form-botoes">
+
+                <button type="submit">Registar</button>
+
+                <button type="reset">Limpar formulário</button>
+
+            </div>
+
+            <!-- Tabela dos dados introduzidos -->
+            <h2>Dados do formulário</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Campo</th>
+                        <th>Valor</th>
+                    </tr>
+                </thead>
+
+                <tbody></tbody>
+
+            </table>
+
+        </form>
+
+        <!-- Resultado do exercício -->
+        <div id="result" role="status"></div>
+
+    </div>
+
+    <script>
+
+        // Obter os elementos do formulário
+        const frm = document.getElementById("studentForm");
+
+        const result = document.getElementById("result");
+
+        const level = document.getElementById("level");
+
+        const levelValue = document.getElementById("levelValue");
+
+        // Atualizar o nível de programação
+        level.addEventListener("input", function () {
+
+            levelValue.textContent = level.value;
+
+        });
+
+        // Traduzir os nomes dos campos
+        const campos = {
+            name: "Nome",
+            age: "Idade",
+            email: "Email",
+            password: "Palavra-passe",
+            gender: "Género",
+            languages: "Tecnologia",
+            course: "Curso",
+            birthdate: "Data de nascimento",
+            level: "Nível",
+            comments: "Comentários",
+            terms: "Termos"
+        };
+
+        // Função para apresentar os dados na tabela
+        function atualizarTabela() {
+
+            const formdata = new FormData(frm);
+
+            const dados = new URLSearchParams(formdata);
+
+            const tbody = frm.querySelector("tbody");
+
+            // Limpar os resultados anteriores
+            tbody.replaceChildren();
+
+            // Percorrer os dados do formulário
+            for (const [chave, valor] of dados) {
+
+                const linha = document.createElement("tr");
+
+                const colunaCampo = document.createElement("td");
+
+                const colunaValor = document.createElement("td");
+
+                colunaCampo.textContent = campos[chave] || chave;
+
+                // Nunca apresentar a palavra-passe
+                colunaValor.textContent =
+                    chave === "password"
+                        ? "********"
+                        : valor || "Não indicado";
+
+                // Adicionar as células à linha
+                linha.append(colunaCampo, colunaValor);
+
+                // Adicionar a linha à tabela
+                tbody.appendChild(linha);
+
+            }
+
+        }
+
+        // Processar o envio do formulário
+        frm.addEventListener("submit", function (evt) {
+
+            // Impedir o recarregamento da página
+            evt.preventDefault();
+
+            const name = document.getElementById("name");
+
+            const age = document.getElementById("age");
+
+            const email = document.getElementById("email");
+
+            const genero = document.querySelector(
+                "input[name='gender']:checked"
+            );
+
+            const linguagens = document.querySelectorAll(
+                "input[name='languages']:checked"
+            );
+
+            // Converter as tecnologias selecionadas numa lista
+            const listaLinguagens = Array.from(linguagens)
+                .map(c => c.value)
+                .join(", ");
+
+            const course = document.getElementById("course");
+
+            const birthdate = document.getElementById("birthdate");
+
+            const terms = document.getElementById("terms");
+
+            // Formatar a data para português
+            let dataFormatada = "Não indicada";
+
+            if (birthdate.value) {
+
+                const [ano, mes, dia] = birthdate.value.split("-");
+
+                dataFormatada = `${dia}/${mes}/${ano}`;
+
+            }
+
+            // Apresentar os dados de forma segura
+            result.textContent =
+
+                "Dados processados com sucesso!\n\n" +
+
+                `Nome: ${name.value}\n` +
+                `Idade: ${age.value || "Não indicada"}\n` +
+                `Email: ${email.value}\n` +
+                `Género: ${genero ? genero.value : "Não selecionado"}\n` +
+                `Tecnologias: ${listaLinguagens || "Nenhuma"}\n` +
+                `Curso: ${course.value ? course.selectedOptions[0].text : "Não selecionado"}\n` +
+                `Data de nascimento: ${dataFormatada}\n` +
+                `Nível: ${level.value}/10\n` +
+                `Termos: ${terms.checked ? "Aceites" : "Não aceites"}`;
+
+            // Atualizar a tabela
+            atualizarTabela();
+
+        });
+
+        // Limpar os resultados ao reiniciar o formulário
+        frm.addEventListener("reset", function () {
+
+            requestAnimationFrame(function () {
+
+                levelValue.textContent = level.value;
+
+                result.textContent = "";
+
+                frm.querySelector("tbody").replaceChildren();
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>

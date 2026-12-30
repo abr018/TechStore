@@ -1,0 +1,443 @@
+/* ======================================
+   TECHSTORE - GESTÃO DE ALUNOS
+====================================== */
+
+/* Paleta de cores */
+:root {
+    --fundo: #101114;
+    --superficie: #1d1e23;
+    --texto: #f5f5f5;
+    --secundario: #a1a1aa;
+    --verde: #6ee7b7;
+    --violeta: #c4b5fd;
+    --vermelho: #fca5a5;
+    --ambar: #fcd34d;
+    --borda: #35363c;
+}
+
+/* Configuração geral */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background:
+        radial-gradient(
+            ellipse at top right,
+            rgba(110, 231, 183, 0.10),
+            transparent 45%
+        ),
+        var(--fundo);
+
+    color-scheme: dark;
+}
+
+/* Organização da página com CSS Grid */
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--texto);
+    max-width: 1250px;
+    margin: 40px auto;
+    padding: 25px;
+
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+
+    grid-template-areas:
+        "voltar voltar"
+        "titulo titulo"
+        "registo lista"
+        "formulario tabela"
+        "mensagem mensagem";
+
+    gap: 20px;
+    align-items: start;
+    animation: aparecer 0.6s ease;
+}
+
+/* Animação de entrada */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botão de navegação */
+.btnVoltar {
+    grid-area: voltar;
+    justify-self: start;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    padding: 12px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.btnVoltar:hover {
+    color: var(--verde);
+    border-color: var(--verde);
+    transform: translateX(-3px);
+}
+
+/* Título principal */
+h1 {
+    grid-area: titulo;
+    color: var(--verde);
+    font-size: 36px;
+    margin: 10px 0;
+    padding-bottom: 25px;
+    border-bottom: 1px solid var(--borda);
+}
+
+/* Títulos das secções */
+h2 {
+    color: var(--texto);
+    font-size: 22px;
+    margin: 10px 0 0;
+}
+
+h2:first-of-type {
+    grid-area: registo;
+}
+
+h2:nth-of-type(2) {
+    grid-area: lista;
+}
+
+/* Cartão do formulário */
+#formAluno {
+    grid-area: formulario;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    padding: 25px;
+    border-radius: 16px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Etiquetas dos campos */
+label {
+    color: var(--secundario);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Campos do formulário */
+input {
+    width: 100%;
+    padding: 13px;
+    background: #25262b;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 9px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: var(--secundario);
+}
+
+/* Campo selecionado */
+input:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.12);
+}
+
+/* Estilo geral dos botões */
+button {
+    background: var(--verde);
+    color: #10251c;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+/* Efeito ao passar o rato */
+button:hover {
+    background: #a7f3d0;
+    transform: translateY(-2px);
+}
+
+/* Efeito ao clicar */
+button:active {
+    transform: scale(0.96);
+}
+
+/* Botão desativado */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Navegação por teclado */
+button:focus-visible,
+.btnVoltar:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}
+
+/* Botão principal */
+#btnGuardar {
+    margin-top: 12px;
+}
+
+/* ======================================
+   TABELA DE ALUNOS
+====================================== */
+
+table {
+    grid-area: tabela;
+    width: 100%;
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Cabeçalho da tabela */
+th {
+    background: #28292e;
+    color: var(--secundario);
+    padding: 18px 15px;
+    font-size: 13px;
+    text-transform: uppercase;
+    text-align: left;
+}
+
+/* Células */
+td {
+    color: var(--texto);
+    padding: 18px 15px;
+    font-size: 15px;
+    border-bottom: 1px solid var(--borda);
+    overflow-wrap: anywhere;
+}
+
+/* Última linha */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Destacar linhas */
+tbody tr:hover {
+    background: rgba(110, 231, 183, 0.05);
+}
+
+/* Botão Editar */
+.btnEditar {
+    background: #30283e;
+    color: var(--violeta);
+    margin: 3px;
+}
+
+.btnEditar:hover {
+    background: var(--violeta);
+    color: #20192d;
+}
+
+/* Botão Eliminar */
+.btnEliminar {
+    background: #3b2229;
+    color: var(--vermelho);
+    margin: 3px;
+}
+
+.btnEliminar:hover {
+    background: var(--vermelho);
+    color: #3b1111;
+}
+
+/* Mensagens */
+#mensagem {
+    grid-area: mensagem;
+    color: var(--verde);
+    text-align: center;
+    font-weight: 600;
+    padding: 15px;
+}
+
+/* Ocultar mensagens vazias */
+#mensagem:empty {
+    display: none;
+}
+
+/* ======================================
+   BLOQUEIO DO NÚMERO DURANTE A EDIÇÃO
+====================================== */
+
+#num[readonly] {
+    background: #28292e;
+    color: var(--secundario);
+    border: 1px solid var(--borda);
+    cursor: not-allowed;
+}
+
+/* Indicação visual de bloqueio */
+#formAluno:has(#num[readonly]) label[for="num"]::after {
+    content: " 🔒 Bloqueado";
+    color: var(--ambar);
+    font-size: 12px;
+    font-weight: normal;
+}
+
+/* Retirar destaque do campo bloqueado */
+#num[readonly]:focus {
+    box-shadow: none;
+    border-color: var(--borda);
+}
+
+/* ======================================
+   JANELA DE CONFIRMAÇÃO
+====================================== */
+
+#modalEliminar {
+    width: 440px;
+    max-width: 90%;
+    padding: 30px;
+    background: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Escurecer o fundo */
+#modalEliminar::backdrop {
+    background: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+/* Animação da janela */
+#modalEliminar[open] {
+    animation: aparecer 0.25s ease;
+}
+
+/* Ícone de eliminação */
+.iconeEliminar {
+    background: #3b2229;
+    color: var(--vermelho);
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 26px;
+}
+
+/* Título da janela */
+#modalEliminar h3 {
+    font-size: 23px;
+    margin: 20px 0 12px;
+}
+
+/* Texto de confirmação */
+#textoEliminar {
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+/* Aviso de eliminação */
+.avisoEliminar {
+    color: var(--vermelho);
+    font-size: 13px;
+}
+
+/* Organização dos botões */
+.botoesModal {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--borda);
+}
+
+/* Cancelar */
+.btnCancelar {
+    background: #28292e;
+    color: var(--texto);
+}
+
+.btnCancelar:hover {
+    background: #35363c;
+}
+
+/* Confirmar eliminação */
+.btnConfirmar {
+    background: #b91c1c;
+    color: white;
+}
+
+.btnConfirmar:hover {
+    background: #991b1b;
+}
+
+/* ======================================
+   DESIGN RESPONSIVO
+====================================== */
+
+@media (max-width: 800px) {
+
+    body {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "voltar"
+            "titulo"
+            "registo"
+            "formulario"
+            "lista"
+            "tabela"
+            "mensagem";
+
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+/* Acessibilidade das animações */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

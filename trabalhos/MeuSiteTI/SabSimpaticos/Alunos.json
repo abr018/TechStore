@@ -1,0 +1,17 @@
+[
+    {
+        "num": "234",
+        "nome": "Z\u00e9 Carioca",
+        "turma": "10C"
+    },
+    {
+        "num": "202",
+        "nome": "Clarabela",
+        "turma": "12C"
+    },
+    {
+        "num": "500",
+        "nome": "Pateta",
+        "turma": "12C"
+    }
+]

@@ -1,0 +1,15 @@
+# Configurações privadas
+.env
+.env.*
+config/conexao.local.php
+
+# Ficheiros desnecessários
+.vscode/
+*.log
+*.zip
+*.pdf
+
+# Exportações SQL redundantes
+database/fornecedores.sql
+database/techstore.sql
+*.mp4

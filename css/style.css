@@ -1,0 +1,445 @@
+/* Paleta de cores do sistema */
+:root {
+    --fundo: #101114;
+    --superficie: #1d1e23;
+    --texto: #f5f5f5;
+    --secundario: #a1a1aa;
+    --verde: #6ee7b7;
+    --violeta: #c4b5fd;
+    --ambar: #fcd34d;
+    --borda: #35363c;
+}
+
+/* Configuração geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at top right, #20332c, transparent 40%),
+        var(--fundo);
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cabeçalho */
+header {
+    padding: 35px 5%;
+    border-bottom: 1px solid var(--borda);
+    background-color: rgba(16, 17, 20, 0.6);
+}
+
+header h1 {
+    font-size: 34px;
+    color: var(--verde);
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: var(--secundario);
+    font-size: 14px;
+}
+
+/* Contentor principal */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 45px auto;
+    flex: 1;
+    animation: aparecer 0.6s ease both;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Grelha dos indicadores */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+/* Cartões com animação de entrada */
+.indicadores .card {
+    --destaque: var(--verde);
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-top: 3px solid var(--destaque);
+    border-radius: 18px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s,
+                border-color 0.3s;
+    animation: aparecer 0.6s ease both;
+}
+
+/* Cores individuais dos indicadores */
+.indicadores .card:nth-child(2) {
+    --destaque: var(--violeta);
+    animation-delay: 0.1s;
+}
+
+.indicadores .card:nth-child(3) {
+    --destaque: var(--ambar);
+    animation-delay: 0.2s;
+}
+
+/* Elevação dos cartões ao passar o rato */
+.indicadores .card:hover {
+    transform: translateY(-6px);
+    border-color: var(--destaque);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--secundario);
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+/* Valores dos indicadores */
+.card span {
+    display: block;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--destaque, var(--verde));
+}
+
+/* Menu de navegação */
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Estilo moderno dos botões */
+.menu a {
+    --destaque: var(--verde);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--superficie);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    padding: 22px;
+    border-radius: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+/* Cores individuais dos botões */
+.menu a:nth-child(2) {
+    --destaque: var(--violeta);
+}
+
+.menu a:nth-child(3) {
+    --destaque: var(--ambar);
+}
+
+/* Seta apresentada automaticamente */
+.menu a::after {
+    content: "↗";
+    color: var(--destaque);
+    font-size: 22px;
+    transition: transform 0.25s;
+}
+
+/* Efeito de iluminação ao passar o rato */
+.menu a:hover {
+    border-color: var(--destaque);
+    color: var(--destaque);
+    transform: translateX(5px);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+}
+
+.menu a:hover::after {
+    transform: translate(3px, -3px);
+}
+
+/* Efeito de pressão ao clicar */
+.menu a:active {
+    transform: scale(0.97);
+    background-color: var(--destaque);
+    color: #101114;
+}
+
+.menu a:active::after {
+    color: #101114;
+}
+
+/* Destaque durante a navegação pelo teclado */
+.menu a:focus-visible {
+    outline: 2px solid var(--destaque);
+    outline-offset: 4px;
+}
+
+/* Rodapé */
+footer {
+    color: var(--secundario);
+    padding: 25px;
+    text-align: center;
+    font-size: 13px;
+    border-top: 1px solid var(--borda);
+}
+
+/* Animação de entrada dos elementos */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Adaptação a ecrãs pequenos */
+@media (max-width: 480px) {
+    .indicadores {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+}
+
+/* Respeitar a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================================
+   ESTILOS DAS PÁGINAS CRUD
+   ========================================= */
+
+/* Organização dos botões superiores */
+.acoes-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+/* Configuração comum dos botões */
+.btn-voltar,
+.btn-criar,
+.btn-editar,
+.btn-eliminar {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+/* Botão de voltar */
+.btn-voltar {
+    background-color: var(--superficie);
+    color: var(--texto);
+    border-color: var(--borda);
+}
+
+/* Botão de criação */
+.btn-criar {
+    background-color: var(--verde);
+    color: #064e3b;
+}
+
+/* Botão de edição */
+.btn-editar {
+    background-color: #302544;
+    color: var(--violeta);
+}
+
+/* Botão de eliminação */
+.btn-eliminar {
+    background-color: #3f2028;
+    color: #fca5a5;
+}
+
+/* Animação ao passar o rato */
+.btn-voltar:hover,
+.btn-criar:hover,
+.btn-editar:hover,
+.btn-eliminar:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Efeito de pressão ao clicar */
+.btn-voltar:active,
+.btn-criar:active,
+.btn-editar:active,
+.btn-eliminar:active {
+    transform: scale(0.95);
+}
+
+/* Destaque durante a navegação pelo teclado */
+.btn-voltar:focus-visible,
+.btn-criar:focus-visible,
+.btn-editar:focus-visible,
+.btn-eliminar:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 3px;
+}
+
+/* Contentor responsivo da tabela */
+.tabela-container {
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    overflow-x: auto;
+}
+
+/* Estrutura da tabela */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* Cabeçalho das colunas */
+th {
+    background-color: #25262c;
+    color: var(--secundario);
+    text-align: left;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 18px;
+}
+
+/* Células da tabela */
+td {
+    padding: 18px;
+    border-bottom: 1px solid var(--borda);
+    font-size: 14px;
+}
+
+/* Destaque da linha ao passar o rato */
+tbody tr {
+    transition: background-color 0.25s;
+}
+
+tbody tr:hover {
+    background-color: #292a31;
+}
+
+/* Remover a última linha separadora */
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Mensagem quando não existem registos */
+td[colspan] {
+    text-align: center;
+    color: var(--secundario);
+    padding: 45px;
+}
+
+/* Contentor do formulário */
+.formulario {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+}
+
+/* Organização dos campos */
+.formulario form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Identificação dos campos */
+.formulario label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--secundario);
+}
+
+/* Estilo dos campos de preenchimento */
+.formulario input,
+.formulario textarea,
+.formulario select {
+    width: 100%;
+    padding: 15px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    font: inherit;
+    transition: all 0.3s;
+}
+
+/* Iluminação ao selecionar um campo */
+.formulario input:focus,
+.formulario textarea:focus,
+.formulario select:focus {
+    outline: none;
+    border-color: var(--verde);
+    box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.15);
+}
+
+/* Redimensionamento vertical da descrição */
+.formulario textarea {
+    resize: vertical;
+}
+
+/* Mensagem de erro */
+.mensagem-erro {
+    background-color: #3f2028;
+    color: #fca5a5;
+    border: 1px solid #ef4444;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+/* Miniatura da imagem do produto */
+.imagem-produto {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    transition: transform 0.3s;
+}
+
+/* Efeito de ampliação da imagem */
+.imagem-produto:hover {
+    transform: scale(1.1);
+}
+
+/* Informação quando não existe imagem */
+.sem-imagem {
+    font-size: 12px;
+    color: var(--secundario);
+}

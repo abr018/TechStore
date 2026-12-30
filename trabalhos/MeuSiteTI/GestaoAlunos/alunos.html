@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <!-- Configuração da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore - Gestão de Alunos</title>
+
+    <!-- Ligação aos estilos -->
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <!-- Regressar aos trabalhos anteriores -->
+    <a href="../index.html" class="btnVoltar">
+        ← Voltar ao MeuSiteTI
+    </a>
+
+    <!-- Título principal -->
+    <h1>Gestão de Alunos</h1>
+
+    <!-- Secção de registo -->
+    <h2>Registar aluno</h2>
+
+    <form id="formAluno">
+
+        <!-- Número do aluno -->
+        <label for="num">Número:</label>
+        <input type="number" id="num" name="num"
+               placeholder="Número do aluno" required>
+
+        <!-- Nome do aluno -->
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome"
+               placeholder="Nome completo" required>
+
+        <!-- Turma do aluno -->
+        <label for="turma">Turma:</label>
+        <input type="text" id="turma" name="turma"
+               placeholder="Exemplo: 12C" required>
+
+        <!-- Botão de registo -->
+        <button type="submit" id="btnGuardar">
+            Adicionar aluno
+        </button>
+
+    </form>
+
+    <!-- Secção de listagem -->
+    <h2>Lista de alunos</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Número</th>
+                <th>Nome</th>
+                <th>Turma</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+
+        <!-- Dados carregados pelo JavaScript -->
+        <tbody id="listaAlunos"></tbody>
+
+    </table>
+
+    <!-- Mensagens de sucesso ou erro -->
+    <p id="mensagem" role="status"></p>
+
+    <!-- Janela de confirmação de eliminação -->
+    <dialog id="modalEliminar" aria-labelledby="tituloEliminar">
+
+        <div class="iconeEliminar">🗑</div>
+
+        <h3 id="tituloEliminar">Eliminar aluno?</h3>
+
+        <!-- Mensagem preenchida pelo JavaScript -->
+        <p id="textoEliminar"></p>
+
+        <p class="avisoEliminar">
+            Esta ação não pode ser anulada.
+        </p>
+
+        <!-- Botões de confirmação -->
+        <form method="dialog" class="botoesModal">
+
+            <button type="submit"
+                    value="cancelar"
+                    class="btnCancelar">
+                Cancelar
+            </button>
+
+            <button type="submit"
+                    value="eliminar"
+                    class="btnConfirmar">
+                Eliminar aluno
+            </button>
+
+        </form>
+
+    </dialog>
+
+    <!-- Lógica JavaScript original -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

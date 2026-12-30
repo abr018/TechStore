@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore - Jogo dos Dados</title>
+
+    <!-- Estilos gerais -->
+    <link rel="stylesheet" href="estilos.css?v=2">
+
+    <!-- Estilos específicos do jogo -->
+    <link rel="stylesheet" href="nov21.css?v=2">
+</head>
+
+<body class="pagina-jogo">
+
+    <div id="container">
+
+        <h1>Jogo dos Dados</h1>
+
+        <!-- Menu de navegação -->
+        <nav>
+            <a href="index.html">Início</a>
+            <a href="tecnologias.html">Tecnologias</a>
+            <a href="multimedia.html">Multimédia</a>
+            <a href="Nov14.html">Exercícios JavaScript</a>
+            <a href="Form.html">Formulário</a>
+            <a href="Arrays.html">Arrays JavaScript</a>
+
+            <a href="nov21.html" aria-current="page">
+                Jogo dos Dados
+            </a>
+
+            <a href="exercicios.php">Exercícios PHP</a>
+        </nav>
+
+        <!-- Descrição do exercício -->
+        <h2>Programação Orientada a Objetos</h2>
+
+        <p class="texto">
+            Exercício desenvolvido em JavaScript utilizando
+            classes, herança, métodos e eventos.
+        </p>
+
+        <!-- Painel do jogo -->
+        <div class="jogo">
+
+            <h2>🎲 Simulador de Dados</h2>
+
+            <h3>Jogador: Zé da Batota</h3>
+
+            <!-- Saldo fictício -->
+            <div class="saldo">
+                Saldo: <span id="montante">3000</span> créditos
+            </div>
+
+            <!-- Dados -->
+            <div class="dados">
+                <span id="dado1">⚁</span>
+                <span id="dado2">⚂</span>
+            </div>
+
+            <!-- Introdução do valor -->
+            <label for="aposta">Créditos da ronda:</label>
+
+            <input type="number"
+                   id="aposta"
+                   value="200"
+                   min="1">
+
+            <!-- Lançamento dos dados -->
+            <button type="button" id="jogar">
+                Lançar dados
+            </button>
+
+            <!-- Resultado da operação -->
+            <p id="resultado" role="status">
+                Inicia uma ronda.
+            </p>
+
+            <p class="nota-jogo">
+                Simulação académica com créditos fictícios,
+                sem valor monetário.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- Lógica JavaScript original -->
+    <script src="nov21.js"></script>
+
+</body>
+
+</html>
